@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cats-vs-dogs-cleanup-cronjob
+spec:
+  schedule: "*/1 * * * *"
+  successfulJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: cleanup-task
+            image: busybox:1.36
+            command: ["sh", "-c", "date && echo 'Running scheduled Cats vs Dogs data-cleanup task...' && echo 'Old session data cleaned up!'"]
+          restartPolicy: OnFailure

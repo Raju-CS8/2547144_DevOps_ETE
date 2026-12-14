@@ -1,0 +1,11 @@
+replicaCount: 2
+image:
+  repository: kodekloud/examplevotingapp_vote
+  tag: v1
+service:
+  type: NodePort
+  port: 80
+  nodePort: 30081
+config:
+  optionA: "Cats"
+  optionB: "Dogs"

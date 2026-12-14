@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cats-vs-dogs-deployment
+  labels:
+    app: cats-vs-dogs
+spec:
+  replicas: 4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: cats-vs-dogs
+  template:
+    metadata:
+      labels:
+        app: cats-vs-dogs
+    spec:
+      imagePullSecrets:
+      - name: ghcr-secret
+      containers:
+      - name: cats-vs-dogs
+        image: kodekloud/examplevotingapp_vote:v1
+        ports:
+        - containerPort: 80
+        envFrom:
+        - configMapRef:
+            name: cats-vs-dogs-config
+        - secretRef:
+            name: cats-vs-dogs-db-secret
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "250m"
+            memory: "256Mi"
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 10
