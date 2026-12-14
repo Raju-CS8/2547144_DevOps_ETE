@@ -1,0 +1,19 @@
+groups:
+  - name: cats-vs-dogs-alerts
+    rules:
+      - alert: CatsVsDogsAppDown
+        expr: probe_success == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cats vs Dogs application is DOWN"
+          description: "HTTP probe to cats-vs-dogs-service failed for more than 10s."
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory consumption detected"
+          description: "Node memory usage exceeded 85%."
